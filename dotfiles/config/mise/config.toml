@@ -8,7 +8,7 @@ ollama = "latest"
 
 [settings]
 minimum_release_age = "0s"
-fetch_remote_versions_cache = "0s"
+fetch_remote_versions_cache = "1h"
 
 # Query GitHub directly instead of relying on potentially stale
 # metadata from mise-versions. The command reads the token from

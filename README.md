@@ -25,7 +25,7 @@ Clone the repository and preview the dotfile changes:
 git clone https://github.com/akazwz/dotfiles.git
 cd dotfiles
 mise trust
-mise bootstrap dotfiles apply --dry-run
+mise bootstrap dotfiles apply --force --dry-run
 ```
 
 Apply the configuration and install the declared tools:
@@ -44,3 +44,16 @@ This is a public repository. Do not commit tokens, private keys, `.env` files,
 cookies, credentials, internal hostnames, or other machine-specific secrets.
 The `github.credential_command` setting stores only the command used to read an
 existing token from the GitHub CLI keyring.
+
+## Verify latest versions
+
+For a GitHub-hosted tool, compare mise's resolved version, the highest remote
+version, and the upstream Latest Release:
+
+```sh
+mise latest claude-code
+mise ls-remote claude-code | tail -1
+gh api repos/anthropics/claude-code/releases/latest --jq '.tag_name'
+```
+
+The values should match, apart from an optional leading `v` in the GitHub tag.
