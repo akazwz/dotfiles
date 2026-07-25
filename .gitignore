@@ -1,0 +1,13 @@
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials*
+secrets*

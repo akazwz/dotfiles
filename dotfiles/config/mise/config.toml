@@ -1,0 +1,17 @@
+[tools]
+claude-code = "latest"
+codex = "latest"
+gh = "latest"
+go = "latest"
+node = "latest"
+ollama = "latest"
+
+[settings]
+minimum_release_age = "0s"
+fetch_remote_versions_cache = "0s"
+
+# Query GitHub directly instead of relying on potentially stale
+# metadata from mise-versions. The command reads the token from
+# the GitHub CLI keyring; no credential is stored in this repository.
+use_versions_host = false
+github.credential_command = "gh auth token"
